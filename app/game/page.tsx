@@ -108,7 +108,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     fontFamily: "monospace",
   },
   content: {
-    width: "360px",
+    width: "440px",
     textAlign: "center",
   },
   title: {
@@ -126,8 +126,8 @@ const styles: { [key: string]: React.CSSProperties } = {
   },
   characterGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(3, 1fr)",
-    gap: "0.75rem",
+    gridTemplateColumns: "repeat(2, 1fr)",
+    gap: "1rem",
     marginBottom: "1.5rem",
   },
   card: {
