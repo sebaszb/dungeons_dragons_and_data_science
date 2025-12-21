@@ -1,6 +1,13 @@
 # dungeons_dragons_and_data_science
 A repo for a D&amp;D game with a data science twist
 
+## Locally simulate the server
+type the commands:
+- npm install: installs all the project dependencies listed in package.json.
+  You usually run this only once (or when new dependencies are added).
+- npm run dev: starts the development server. It will show you the local URL
+  (usually http://localhost:3000) where you can view your app in the browser
+
 ## Project File Structure
 
 ```text
