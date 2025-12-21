@@ -1,5 +1,6 @@
 # dungeons_dragons_and_data_science
-A repo for a D&amp;D game with a data science twist
+A repo for a D&amp;D game with a data science twist.
+The game can be played at https://dungeons-dragons-and-data-science.vercel.app
 
 ## Locally simulate the server
 type the commands:
