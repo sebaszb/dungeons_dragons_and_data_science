@@ -1,5 +1,7 @@
 'use client'
 
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main style={styles.container}>
@@ -8,14 +10,11 @@ export default function HomePage() {
           Welcome to D&amp;D &amp; Data Science
         </h1>
 
-        <button
-          style={styles.startButton}
-          onClick={() => {
-            console.log("Start Game clicked. Nothing happens yet. Patience.");
-          }}
-        >
-          ▶ Start Game
-        </button>
+        <Link href="/game">
+          <button style={styles.startButton}>
+            ▶ Start Game
+          </button>
+        </Link>
       </div>
     </main>
   );
