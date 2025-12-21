@@ -83,13 +83,15 @@ function CharacterCard({
         backgroundColor: selected ? "#001a00" : "transparent",
       }}
     >
-      <Image
-        src={image}
-        alt={label}
-        width={120}
-        height={120}
-        style={{ marginBottom: "0.5rem" }}
-      />
+      <div style={styles.imageWrapper}>
+        <Image
+          src={image}
+          alt={label}
+          fill
+          sizes="120px"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
       <div>{label}</div>
     </div>
   );
@@ -133,6 +135,13 @@ const styles: { [key: string]: React.CSSProperties } = {
     padding: "0.5rem",
     cursor: "pointer",
     fontSize: "0.85rem",
+  },
+  imageWrapper: {
+    position: "relative",
+    width: "100%",
+    aspectRatio: "1 / 1",
+    marginBottom: "0.5rem",
+    overflow: "hidden",
   },
   joinButton: {
     width: "100%",
