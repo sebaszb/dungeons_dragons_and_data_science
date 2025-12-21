@@ -1,8 +1,10 @@
 # dungeons_dragons_and_data_science
 A repo for a D&amp;D game with a data science twist
 
-# File Skeleton plan
+## Project File Structure
 
+```text
+/
 ├─ app/
 │  ├─ page.tsx                # Single game screen (yes, really)
 │  ├─ layout.tsx              # Boilerplate, try not to touch it
