@@ -10,7 +10,7 @@ export default function GamePage() {
   return (
     <main style={styles.container}>
       <div style={styles.content}>
-        <h1 style={styles.title}>Assemble Your Adventurer</h1>
+        <h1 style={styles.title}>Choose your character</h1>
 
         <input
           type="text"
