@@ -24,21 +24,21 @@ export default function GamePage() {
           <CharacterCard
             id="human"
             label="Human (Sword)"
-            image="/characters/human.png"
+            image="/characters/human.jpg"
             selected={character === "human"}
             onClick={() => setCharacter("human")}
           />
           <CharacterCard
             id="dwarf"
             label="Dwarf (Axe)"
-            image="/characters/dwarf.png"
+            image="/characters/dwarf.jpg"
             selected={character === "dwarf"}
             onClick={() => setCharacter("dwarf")}
           />
           <CharacterCard
             id="elf"
             label="Elf (Bow)"
-            image="/characters/elf.png"
+            image="/characters/elf.jpg"
             selected={character === "elf"}
             onClick={() => setCharacter("elf")}
           />
