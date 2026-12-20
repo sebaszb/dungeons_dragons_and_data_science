@@ -1,52 +1,67 @@
 # dungeons_dragons_and_data_science
-A repo for a D&amp;D game with a data science twist.
+
+A multiplayer D&D skeleton. Players log in, share one sample room, take turns, and the server rolls the dice.
+
 The game can be played at https://dungeons-dragons-and-data-science.vercel.app
 
-## Locally simulate the server
-type the commands:
-- npm install: installs all the project dependencies listed in package.json.
-  You usually run this only once (or when new dependencies are added).
-- npm run dev: starts the development server. It will show you the local URL
-  (usually http://localhost:3000) where you can view your app in the browser
+This version does **not** call Grok. After each turn the server saves a generic message such as `Action taken: Open the chest. Success.`
+
+## Local setup
+
+1. Create a free project at [https://supabase.com](https://supabase.com).
+2. In the SQL editor, run [`supabase/schema.sql`](supabase/schema.sql).
+3. In Authentication settings, turn off email confirmation so a small party can sign up quickly.
+4. Copy [`.env.example`](.env.example) to `.env.local` and fill in:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the anon or publishable key)
+   - `SUPABASE_SERVICE_ROLE_KEY` (server only, never expose this in the browser)
+5. Install and run:
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+This machine currently uses Node 18, so the Supabase packages are pinned to versions that still support Node 18. Node 20 or newer is recommended when you can upgrade.
+
+## Play loop
+
+1. Sign up or log in.
+2. Choose a name and portrait, then create an adventure or join with an invite code.
+3. The party shares one dusty chamber with a chest and a sleeping goblin.
+4. On your turn, pick `Open the chest`, `Fight the goblin`, or `Search the room`. Optional flavor text is saved with the action.
+5. The server rolls a d20. Success is roll greater than or equal to the action difficulty.
+6. Every player sees the roll and the generic message. Then the next player takes a turn.
+7. Refreshing the page reloads the latest adventure state.
+
+Up to 4 players can join. One player can test the loop alone.
+
+## Vercel
+
+Keep the existing Vercel project. Add the same three Supabase environment variables there. Do not put `SUPABASE_SERVICE_ROLE_KEY` in any `NEXT_PUBLIC_` variable.
+
+Grok narration is left for later. When you add it, create a key at [https://console.x.ai](https://console.x.ai) and store `XAI_API_KEY` as a server-only Vercel environment variable.
 
 ## Project File Structure
 
 ```text
 /
 ├─ app/
-│  ├─ page.tsx                # Single game screen (yes, really)
-│  ├─ layout.tsx              # Boilerplate, try not to touch it
-│  └─ api/
-│     └─ command/
-│        └─ route.ts          # One API endpoint to rule them all
-│
+│  ├─ page.tsx
+│  ├─ login/page.tsx
+│  ├─ game/page.tsx
+│  ├─ adventure/[id]/page.tsx
+│  └─ api/adventures/
+├─ data/sampleRoom.ts
 ├─ engine/
-│  ├─ dice.ts                 # Dice rolls (server-only)
-│  ├─ initiative.ts           # Initiative order
-│  ├─ armorClass.ts           # AC calculation
-│  ├─ hitCheck.ts             # Attack resolution
-│  ├─ damage.ts               # HP changes
-│  ├─ advanceTurn.ts          # Turn order progression
-│  ├─ resolveAttack.ts        # Attack logic
-│  └─ checkCombatEnd.ts       # "Is it over yet?"
-│
-├─ types/
-│  ├─ command.ts              # Command definitions
-│  ├─ game.ts                 # Characters, weapons, campaign
-│  └─ combat.ts               # Combat state + conditions
-│
-├─ data/
-│  ├─ dungeon.ts              # The one dungeon (hardcoded, accept it)
-│  └─ monsters.ts             # The one monster (tragic, but sufficient)
-│
+│  ├─ dice.ts
+│  └─ advanceTurn.ts
 ├─ lib/
-│  ├─ narrator.ts             # AI call wrapper (server-only)
-│  └─ gameState.ts            # In-memory game state (dev-only)
-│
-├─ public/
-│  └─ favicon.ico             # Because browsers judge you
-│
+│  ├─ narrator.ts
+│  └─ supabase/
+├─ supabase/schema.sql
 ├─ package.json
-├─ tsconfig.json
-└─ next.config.js
-
+└─ tsconfig.json
+```

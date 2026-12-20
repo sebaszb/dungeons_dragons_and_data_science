@@ -10,7 +10,7 @@ export default function HomePage() {
           Welcome to D&amp;D &amp; Data Science
         </h1>
 
-        <Link href="/game">
+        <Link href="/login">
           <button style={styles.startButton}>
             ▶ Start Game
           </button>
@@ -47,4 +47,3 @@ const styles: { [key: string]: React.CSSProperties } = {
     cursor: "pointer",
   },
 };
-
