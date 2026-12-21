@@ -4,12 +4,12 @@ A multiplayer D&D skeleton. Players log in, share one sample room, take turns, a
 
 The game can be played at https://dungeons-dragons-and-data-science.vercel.app
 
-This version does **not** call Grok. After each turn the server saves a generic message such as `Action taken: Open the chest. Success.`
+This version does **not** call Grok. After each turn the server saves a generic message such as `Action taken: Read the summons. Success.`
 
 ## Local setup
 
 1. Create a free project at [https://supabase.com](https://supabase.com).
-2. In the SQL editor, run [`supabase/schema.sql`](supabase/schema.sql).
+2. In the SQL editor, run [`supabase/schema.sql`](supabase/schema.sql). That file also grants table access to `service_role` and `authenticated`, which new Supabase projects require.
 3. In Authentication settings, turn off email confirmation so a small party can sign up quickly.
 4. Copy [`.env.example`](.env.example) to `.env.local` and fill in:
    - `NEXT_PUBLIC_SUPABASE_URL`
@@ -30,8 +30,8 @@ This machine currently uses Node 18, so the Supabase packages are pinned to vers
 
 1. Sign up or log in.
 2. Choose a name and portrait, then create an adventure or join with an invite code.
-3. The party shares one dusty chamber with a chest and a sleeping goblin.
-4. On your turn, pick `Open the chest`, `Fight the goblin`, or `Search the room`. Optional flavor text is saved with the action.
+3. The party reads the opening tale, then enters the Scatter Hall.
+4. On your turn, pick `Read the summons`, `Claim the cold laptop`, or `Search the abandoned desks`. Optional flavor text is saved with the action.
 5. The server rolls a d20. Success is roll greater than or equal to the action difficulty.
 6. Every player sees the roll and the generic message. Then the next player takes a turn.
 7. Refreshing the page reloads the latest adventure state.
@@ -55,6 +55,7 @@ Grok narration is left for later. When you add it, create a key at [https://cons
 │  ├─ adventure/[id]/page.tsx
 │  └─ api/adventures/
 ├─ data/sampleRoom.ts
+├─ data/story.ts
 ├─ engine/
 │  ├─ dice.ts
 │  └─ advanceTurn.ts

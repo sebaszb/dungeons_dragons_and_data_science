@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { openingCrawl } from "@/data/story";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/client";
 import { theme } from "@/lib/theme";
@@ -18,6 +19,7 @@ export default function AdventurePage() {
   const [flavorText, setFlavorText] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showCrawl, setShowCrawl] = useState(true);
 
   const loadState = useCallback(async () => {
     const response = await fetch(`/api/adventures/${adventureId}`);
@@ -28,6 +30,11 @@ export default function AdventurePage() {
     }
     setError("");
     setState(payload);
+  }, [adventureId]);
+
+  useEffect(() => {
+    const seen = sessionStorage.getItem(`crawl-${adventureId}`);
+    setShowCrawl(!seen);
   }, [adventureId]);
 
   useEffect(() => {
@@ -126,6 +133,11 @@ export default function AdventurePage() {
     setState(payload);
   }
 
+  function enterHall() {
+    sessionStorage.setItem(`crawl-${adventureId}`, "seen");
+    setShowCrawl(false);
+  }
+
   async function logout() {
     const supabase = createClient();
     await supabase.auth.signOut();
@@ -163,11 +175,42 @@ export default function AdventurePage() {
         {error && <p style={theme.error}>{error}</p>}
         {!state && !error && <p>Loading adventure...</p>}
 
-        {state && (
+        {state && showCrawl && (
+          <>
+            <h1 style={theme.title}>{openingCrawl.title}</h1>
+            {openingCrawl.paragraphs.map((paragraph) => (
+              <p key={paragraph} style={{ lineHeight: 1.5, marginBottom: "1rem" }}>
+                {paragraph}
+              </p>
+            ))}
+            <button type="button" onClick={enterHall} style={theme.button}>
+              Answer the summons
+            </button>
+          </>
+        )}
+
+        {state && !showCrawl && (
           <>
             <h1 style={theme.title}>{state.room.title}</h1>
             <p>{state.room.description}</p>
             <p style={theme.muted}>Invite code: {state.invite_code}</p>
+            <p>
+              <button
+                type="button"
+                onClick={() => setShowCrawl(true)}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "#66cc66",
+                  cursor: "pointer",
+                  fontFamily: "monospace",
+                  textDecoration: "underline",
+                  padding: 0,
+                }}
+              >
+                Read the tale again
+              </button>
+            </p>
             <p>
               Current turn:{" "}
               {currentPlayer ? currentPlayer.display_name : "Waiting for party"}
@@ -212,7 +255,7 @@ export default function AdventurePage() {
                   </label>
                 ))}
                 <textarea
-                  placeholder="Optional flavor text, e.g. I pry the lid with my dagger."
+                  placeholder="Optional flavor text, e.g. I read the summons by projector light."
                   value={flavorText}
                   onChange={(event) => setFlavorText(event.target.value)}
                   maxLength={200}
