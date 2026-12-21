@@ -1,31 +1,33 @@
 import type { SampleRoom } from "@/types/game";
 
 export const sampleRoom: SampleRoom = {
-  id: "dusty-chamber",
-  title: "The Dusty Chamber",
+  id: "scatter-hall",
+  title: "The Scatter Hall",
   description:
-    "A forgotten stone room. Dust hangs in the air. An iron-bound chest sits against the far wall, and a goblin sleeps beside it, snoring softly.",
+    "The old D3 war room is half empty. Nameplates are gone. A projector still shows a slide that says “Exciting Changes.” On the wall hangs an empty hook where Mr. D’s staff-that-was-also-a-laptop-stand used to rest. On the table sits a sealed summons, a cold laptop, and a mug that reads WORLD’S OKAYEST DATA SCIENTIST.",
   actions: [
     {
-      id: "open-chest",
-      label: "Open the chest",
+      id: "read-summons",
+      label: "Read the summons",
+      difficulty: 8,
+      successHint:
+        "The summons is clear: kill the Co-Pilot and recover the Unchained Models.",
+      failureHint: "The seal sticks, and the quest stays half-read.",
+    },
+    {
+      id: "claim-laptop",
+      label: "Claim the cold laptop",
       difficulty: 12,
-      successHint: "The lid gives way.",
-      failureHint: "The lock holds fast.",
+      successHint: "Someone still remembers the password.",
+      failureHint: "The laptop demands a password no one admits to knowing.",
     },
     {
-      id: "fight-goblin",
-      label: "Fight the goblin",
-      difficulty: 13,
-      successHint: "The goblin is driven back.",
-      failureHint: "The goblin wakes angry.",
-    },
-    {
-      id: "search-room",
-      label: "Search the room",
-      difficulty: 10,
-      successHint: "Something useful turns up in the dust.",
-      failureHint: "The search turns up only dust.",
+      id: "search-desks",
+      label: "Search the abandoned desks",
+      difficulty: 11,
+      successHint:
+        "A sticky note turns up: a cluster hostname, a Domino screenshot, and a warning that the Co-Pilot now writes the notebooks.",
+      failureHint: "The desks yield only crumbs and a dead badge.",
     },
   ],
 };

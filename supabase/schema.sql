@@ -42,6 +42,17 @@ create table if not exists public.action_log (
 create index if not exists party_members_user_id_idx on public.party_members (user_id);
 create index if not exists action_log_adventure_id_idx on public.action_log (adventure_id, created_at);
 
+-- New Supabase projects do not expose public tables automatically.
+-- service_role needs write access for the Next.js server routes.
+-- authenticated needs read access for Realtime and member checks.
+grant select, insert, update, delete on table public.adventures to service_role;
+grant select, insert, update, delete on table public.party_members to service_role;
+grant select, insert, update, delete on table public.action_log to service_role;
+
+grant select on table public.adventures to authenticated;
+grant select on table public.party_members to authenticated;
+grant select on table public.action_log to authenticated;
+
 create or replace function public.is_adventure_member(p_adventure_id uuid)
 returns boolean
 language sql
