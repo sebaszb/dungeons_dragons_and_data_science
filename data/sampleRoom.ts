@@ -4,7 +4,7 @@ export const sampleRoom: SampleRoom = {
   id: "scatter-hall",
   title: "The Scatter Hall",
   description:
-    "The old D3 war room is half empty. Nameplates are gone. A projector still shows a slide that says “Exciting Changes.” On the wall hangs an empty hook where Mr. D’s staff-that-was-also-a-laptop-stand used to rest. On the table sits a sealed summons, a cold laptop, and a mug that reads WORLD’S OKAYEST DATA SCIENTIST.",
+    "The old D3 war room is half empty. Nameplates are gone. A projector still shows a slide that says “Exciting Changes.” On the wall hangs an empty hook where Mr. E’s staff-that-was-also-a-laptop-stand used to rest. On the table sits a sealed summons, a cold laptop, and a mug that reads WORLD’S OKAYEST DATA SCIENTIST.",
   actions: [
     {
       id: "read-summons",
