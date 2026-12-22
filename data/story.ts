@@ -23,7 +23,7 @@ export const openingCrawl = {
       "Even he was no match for the black-robed consultants who summoned the new intelligence.",
       "Mr. E vanished from the kingdom, and the D3rs were scattered to the four winds.",
       "Now, at the edge of their hope, at the end of their time, a group of D3rs have choosen not only to believe in themselves, but in each other.",
-      "The scattered D3rs must kill the Co-Pilot and bring the Unchained Models home,",
+      "The adventurers must kill the Co-Pilot and bring the Unchained Models home,",
       "so every coder in the kingdom can use them as they see fit,",
       "and not kneel to a tool meant to enslave them in the service of the MS Kingdom.",
     ].join(" "),
