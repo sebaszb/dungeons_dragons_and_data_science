@@ -8,7 +8,7 @@ export type RoomAction = {
   failureHint: string;
 };
 
-export type SampleRoom = {
+export type Room = {
   id: string;
   title: string;
   description: string;
@@ -44,5 +44,5 @@ export type AdventureState = {
   current_turn_user_id: string | null;
   party: PartyMember[];
   log: ActionLogEntry[];
-  room: SampleRoom;
+  room: Room;
 };

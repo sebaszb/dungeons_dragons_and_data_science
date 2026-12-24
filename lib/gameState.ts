@@ -1,4 +1,4 @@
-import { sampleRoom } from "@/data/sampleRoom";
+import { room1 } from "@/data/room1";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ActionLogEntry, AdventureState, PartyMember } from "@/types/game";
 
@@ -44,7 +44,7 @@ export async function loadAdventureState(adventureId: string) {
     ...adventure,
     party: (party ?? []) as PartyMember[],
     log: (log ?? []) as ActionLogEntry[],
-    room: sampleRoom,
+    room: room1,
   };
 
   return state;

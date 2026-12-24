@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getActionById } from "@/data/sampleRoom";
+import { getActionById } from "@/data/room1";
 import { nextTurnUserId } from "@/engine/advanceTurn";
 import { isSuccess, rollD20 } from "@/engine/dice";
 import { requireUser } from "@/lib/auth";

@@ -184,7 +184,7 @@ export default function AdventurePage() {
               </p>
             ))}
             <button type="button" onClick={enterHall} style={theme.button}>
-              Answer the summons
+              Enter the lobby
             </button>
           </>
         )}
@@ -255,7 +255,7 @@ export default function AdventurePage() {
                   </label>
                 ))}
                 <textarea
-                  placeholder="Optional flavor text, e.g. I read the summons by projector light."
+                  placeholder="Optional flavor text, e.g. I search the slop code by badge-reader light."
                   value={flavorText}
                   onChange={(event) => setFlavorText(event.target.value)}
                   maxLength={200}
