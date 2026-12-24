@@ -5,6 +5,7 @@ export const room1: Room = {
   title: "The Main Lobby",
   description:
     "The heroes arrive at the kingdom's intelligence building and step into the main lobby. The MS Co-Pilot has already passed through. The bodies of the LXE servers and Domino lie on the ground, dead, covered with slop code and spaghetti code. As the party moves through the lobby, something shifts in the dark. They cannot see it, but they are definitely being watched.",
+  image: "/rooms/main-lobby.png",
   actions: [
     {
       id: "search-slop-code",

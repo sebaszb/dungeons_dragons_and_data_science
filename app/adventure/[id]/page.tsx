@@ -192,7 +192,32 @@ export default function AdventurePage() {
         {state && !showCrawl && (
           <>
             <h1 style={theme.title}>{state.room.title}</h1>
-            <p>{state.room.description}</p>
+            <div
+              style={{
+                display: "flex",
+                gap: "1rem",
+                alignItems: "flex-start",
+                flexWrap: "wrap",
+                marginBottom: "1rem",
+              }}
+            >
+              {state.room.image && (
+                <img
+                  src={state.room.image}
+                  alt={state.room.title}
+                  style={{
+                    width: "100%",
+                    maxWidth: "420px",
+                    height: "auto",
+                    flex: "1 1 280px",
+                    border: "1px solid #003300",
+                  }}
+                />
+              )}
+              <p style={{ flex: "1 1 240px", margin: 0, lineHeight: 1.5 }}>
+                {state.room.description}
+              </p>
+            </div>
             <p style={theme.muted}>Invite code: {state.invite_code}</p>
             <p>
               <button

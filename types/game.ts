@@ -12,6 +12,7 @@ export type Room = {
   id: string;
   title: string;
   description: string;
+  image?: string;
   actions: RoomAction[];
 };
 

@@ -56,6 +56,7 @@ Grok narration is left for later. When you add it, create a key at [https://cons
 │  └─ api/adventures/
 ├─ data/room1.ts
 ├─ data/story.ts
+├─ public/rooms/main-lobby.png
 ├─ engine/
 │  ├─ dice.ts
 │  └─ advanceTurn.ts
