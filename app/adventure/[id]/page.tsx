@@ -280,7 +280,7 @@ export default function AdventurePage() {
                   </label>
                 ))}
                 <textarea
-                  placeholder="Optional flavor text, e.g. I search the slop code by badge-reader light."
+                  placeholder="Optional flavor text, e.g. I search the wreckage by badge-reader light."
                   value={flavorText}
                   onChange={(event) => setFlavorText(event.target.value)}
                   maxLength={200}

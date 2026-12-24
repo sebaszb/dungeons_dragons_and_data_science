@@ -4,7 +4,7 @@ A multiplayer D&D skeleton. Players log in, share one sample room, take turns, a
 
 The game can be played at https://dungeons-dragons-and-data-science.vercel.app
 
-This version does **not** call Grok. After each turn the server saves a generic message such as `Action taken: Search the slop code and spaghetti code. Success.`
+This version does **not** call Grok. After each turn the server saves a generic message such as `Action taken: Search the wreckage. Success.`
 
 ## Local setup
 
@@ -31,7 +31,7 @@ This machine currently uses Node 18, so the Supabase packages are pinned to vers
 1. Sign up or log in.
 2. Choose a name and portrait, then create an adventure or join with an invite code.
 3. The party reads the opening tale, then enters the Main Lobby.
-4. On your turn, pick `Search the slop code and spaghetti code`, `Follow the Co-Pilot's trail`, or `Try to spot the watcher`. Optional flavor text is saved with the action.
+4. On your turn, pick `Search the wreckage`, `Follow the Co-Pilot's trail`, or `Try to spot the watcher`. Optional flavor text is saved with the action.
 5. The server rolls a d20. Success is roll greater than or equal to the action difficulty.
 6. Every player sees the roll and the generic message. Then the next player takes a turn.
 7. Refreshing the page reloads the latest adventure state.

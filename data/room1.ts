@@ -4,17 +4,17 @@ export const room1: Room = {
   id: "main-lobby",
   title: "The Main Lobby",
   description:
-    "The heroes arrive at the kingdom's intelligence building and step into the main lobby. The MS Co-Pilot has already passed through. The bodies of the LXE servers and Domino lie on the ground, dead, covered with slop code and spaghetti code. As the party moves through the lobby, something shifts in the dark. They cannot see it, but they are definitely being watched.",
+    "The heroes arrive at the kingdom's intelligence building and step into the main lobby. The MS Co-Pilot has already passed through. Domino lies wrecked on the left, LXE on the right, both torn open among cables, broken hardware, and shattered floor tiles. As the party moves through the lobby, something shifts in the dark. They cannot see it, but they are definitely being watched.",
   image: "/rooms/main-lobby.png",
   actions: [
     {
-      id: "search-slop-code",
-      label: "Search the slop code and spaghetti code",
+      id: "search-wreckage",
+      label: "Search the wreckage",
       difficulty: 10,
       successHint:
         "Under the mess, a torn log shows Allie was dragged toward the inner halls.",
       failureHint:
-        "The code tangles around their hands. They learn only that the old stack is dead.",
+        "The wreckage yields only dead metal. They learn only that the old stack is gone.",
     },
     {
       id: "follow-copilot-trail",
